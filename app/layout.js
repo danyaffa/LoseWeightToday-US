@@ -19,7 +19,7 @@ export const metadata = {
   creator: site.distributorName,
   category: "health & nutrition",
   verification: getVerification(),
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
   openGraph: {
     type: "website",
     url: "/",
