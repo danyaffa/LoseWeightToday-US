@@ -1,5 +1,6 @@
 "use client";
 
+import ShakeArt from "./ShakeArt";
 import { useState } from "react";
 
 // Click-to-play YouTube embed: no YouTube iframe or cookies load until the visitor asks for the video.
@@ -22,8 +23,7 @@ export default function VideoEmbed({ id, title }) {
 
   return (
     <button type="button" className="video video-poster" onClick={() => setPlay(true)} aria-label={`Play video: ${title}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+      <ShakeArt />
       <span className="play" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
       </span>

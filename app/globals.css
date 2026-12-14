@@ -3,8 +3,8 @@
   --green-2: #16714a;
   --mint: #eef7f0;
   --cream: #fbf8f2;
-  --gold: #c8781a;
-  --gold-2: #b0650f;
+  --gold: #a4530b;
+  --gold-2: #854409;
   --ink: #14231b;
   --muted: #4f6157;
   --line: #dfe9e2;
@@ -13,7 +13,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-block: 100px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -90,7 +90,10 @@ a { color: var(--green-2); }
 .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #000; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-poster { padding: 0; border: 0; cursor: pointer; }
-.video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85; }
+.video-poster { background: linear-gradient(125deg,#124333,#276b4b); }
+.video-poster .shake-art { position: absolute; right: 2%; top: 4%; height: 90%; width: 40%; transform: rotate(12deg); }
+.video-poster .play { left: 25%; top: 40%; }
+.video-poster .video-label { font-size: clamp(.8rem,2vw,1rem); background: #103c2e; padding: 4px 10px; border-radius: 8px; }
 .play {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: 72px; height: 72px; border-radius: 50%; background: var(--gold); color: #fff;
@@ -167,4 +170,22 @@ a { color: var(--green-2); }
 }
 @media (max-width: 359px) {
   .cta-row .btn, .contact .btn { white-space: normal; text-align: center; }
+}
+
+.portrait {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  border-radius: 48% 48% 24px 24px;
+  box-shadow: 0 0 0 7px white, 0 20px 45px #123b2924;
+}
+.hero-copy, .hero-art, .meet > div, .card { min-width: 0; }
+.hero h1 { line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.hero .eyebrow { letter-spacing: .09em; }
+.trust { max-width: 54ch; }
+.contact, .cta-row { flex-wrap: wrap; }
+.btn, .contact .btn { white-space: normal; text-align: center; }
+@media (max-width: 959px) {
+  .hero { max-width: 680px; }
+  .portrait { width: min(100%, 360px); }
 }
