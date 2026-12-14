@@ -7,8 +7,8 @@ const shop = { href: site.shopUrl, target: "_blank", rel: "noopener noreferrer" 
 
 const whyProtein = [
   {
-    t: "Protein supports muscle",
-    d: "Protein contributes to the maintenance of muscle mass.* That matters when you eat less food overall.",
+    t: "Find the protein per serving",
+    d: "Look for protein on the Nutrition Facts label. Check whether the amount includes the milk you add.",
   },
   {
     t: "Compare portions",
@@ -20,44 +20,53 @@ const whyProtein = [
   },
 ];
 
-const sevenWays = [
-  ["Shake", "Blend with milk or a plant-based drink and fruit."],
-  ["Pancakes", "Mix into batter for a protein-rich breakfast."],
-  ["Waffles", "Crisp, golden and family-friendly."],
-  ["Muffin", "A quick mug muffin in the microwave."],
-  ["Energy Bites", "No-bake bites with oats and nut butter."],
-  ["Shake Bowl", "Thick, spoonable and topped with fruit."],
-  ["Oats", "Stir into overnight or warm oats."],
-];
-
-const products = [
-  ["Formula 1 Healthy Meal Nutritional Shake Mix", "A balanced meal-replacement shake with protein, fiber, vitamins and minerals."],
-  ["Protein Drink Mix", "Add extra protein to your shake or enjoy it on its own."],
-  ["Personalized Protein Powder", "Stir into shakes, oats or recipes to boost protein."],
-  ["GLP-1 Nutrition Companion", "Review the nutrition labels for these combinations with your healthcare provider before you choose."],
-];
+const articles = {
+  href: "https://weight-loss-shakes.herbalife.com/en-us/achieve-your-goals/healthy-weight",
+  target: "_blank",
+  rel: "noopener noreferrer",
+};
 
 const faqs = [
   [
-    "Is this the official Herbalife website?",
-    `No. This page is operated by ${site.distributorName}, an independent Herbalife distributor. Orders placed through the shop link are processed and shipped by Herbalife.`,
+    "How much weight can I expect to lose?",
+    "Results vary. Your starting point, eating habits and activity all play a role. A registered dietitian can help you set a realistic goal."
   ],
   [
-    "I take a GLP-1 medication. Can I use Herbalife products?",
-    "Herbalife products are foods and dietary supplements, not medications, and they are not a replacement for any prescribed treatment. Please talk with your healthcare provider before changing your diet, especially if you take a GLP-1 medication or any other medication.",
+    "Are Herbalife products safe?",
+    "Check the ingredients, allergen information and directions on the U.S. label. If you’re pregnant, breastfeeding or taking medication, ask your healthcare provider before using a new product."
   ],
   [
-    "Do I need to sign up to buy?",
-    "You can browse and order as a customer through Ariel's Herbalife shop. Ariel can also explain any member or rewards options available to you.",
+    "Is there scientific research behind Herbalife?",
+    "Researchers have studied meal replacements and weight management. When reading a study, check which product was tested, who participated and what other changes they made."
   ],
   [
-    "How much protein do I need?",
-    "Needs vary by age, body size, activity and health. Your doctor or a registered dietitian can give you a personal target.",
+    "What is in a Formula 1 shake?",
+    "The ingredients and amounts depend on the variety. Select a flavor in my shop to see the protein, vitamins and minerals listed on its Nutrition Facts label."
   ],
   [
-    "How can I compare two shakes?",
-    "Compare the serving sizes and protein per serving. Check whether the label lists the powder alone or the shake prepared with milk.",
+    "Are your products suitable for vegetarians or dairy-free diets?",
+    "It depends on the product. Check the ingredient list and allergen statement for the specific flavor, including any milk ingredients. Remember to check what you mix it with, too."
   ],
+  [
+    "Do I need to follow a strict diet?",
+    "You can explore the recipes without committing to a diet. For a meal plan that fits your health needs and preferences, speak with a registered dietitian."
+  ],
+  [
+    "What kind of support do you offer?",
+    "I can help you find product information, compare flavors and locate recipes. Call, text or email me using the contact buttons above."
+  ],
+  [
+    "How much does it cost?",
+    "My Herbalife shop shows current U.S. prices. Check the order summary for shipping, taxes and the total before placing an order."
+  ],
+  [
+    "Am I locked into purchasing?",
+    "Browsing my shop doesn’t commit you to a purchase. Review the order type and terms at checkout before you confirm."
+  ],
+  [
+    "Can I use Herbalife if I have diabetes or other conditions?",
+    "Talk with your healthcare provider before changing your diet or starting a new product. Bring the product label and preparation instructions so you can review them together."
+  ]
 ];
 
 export default function Home() {
@@ -102,12 +111,11 @@ export default function Home() {
       <header className="nav">
         <a href="#top" className="brand">
           <span className="brand-name">{site.name}</span>
-          <span className="brand-sub">with {site.distributorName} · Independent Distributor</span>
         </a>
         <nav aria-label="Main">
           <a href="#why">Why protein</a>
           <a href="#video">Video</a>
-          <a href="#ways">Recipes</a>
+          <a {...articles}>Articles &amp; recipes</a>
           <a href="#faq">FAQ</a>
         </nav>
         <a className="btn btn-gold btn-sm" {...shop}>Shop now</a>
@@ -121,7 +129,7 @@ export default function Home() {
               Everyday protein, <em>your way.</em>
             </h1>
             <p className="lead">
-              Prefer a berry shake or a warm bowl of oats? Explore seven breakfast ideas below, or visit my Herbalife shop to compare flavors, ingredients and protein per serving.</p>
+              Prefer a berry shake or a warm bowl of oats? Browse Herbalife recipes or visit my Herbalife shop to compare flavors, ingredients and protein per serving.</p>
             <p className="note">
               <strong>Taking a GLP-1 medication?</strong> Ask your prescriber or registered dietitian how much protein you need and whether a shake fits your eating plan.</p>
             <div className="cta-row">
@@ -161,35 +169,10 @@ export default function Home() {
           <VideoEmbed id={site.youtubeId} title={site.videoTitle} />
         </section>
 
-        <section id="ways" className="section band">
-          <p className="eyebrow center">Breakfast ideas</p>
-          <h2 className="center">7 ways to enjoy Formula 1 Shake Mix</h2>
-          <p className="center">Follow the preparation instructions on your U.S. label and use the recipes in my shop for quantities.</p>
-          <ol className="ways">
-            {sevenWays.map(([t, d], i) => (
-              <li key={t}>
-                <span className="num">{i + 1}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="section">
-          <p className="eyebrow center">Start here</p>
-          <h2 className="center">Popular protein picks</h2>
-          <div className="cards cards-4">
-            {products.map(([t, d]) => (
-              <article key={t} className="card product">
-                <h3>{t}</h3>
-                <p>{d}</p>
-                <a {...shop}>View in shop →</a>
-              </article>
-            ))}
-          </div>
+        <section id="ways" className="section band center">
+          <h2>Articles &amp; recipes</h2>
+          <p>Explore Herbalife’s healthy weight articles, overnight oats and shake recipes.</p>
+          <a className="btn btn-primary" {...articles}>Browse articles &amp; recipes →</a>
         </section>
 
         <section className="section">
@@ -220,7 +203,7 @@ export default function Home() {
         </section>
 
         <section id="faq" className="section">
-          <h2 className="center">Questions</h2>
+          <h2 className="center">Frequently Asked Questions</h2>
           <div className="faq">
             {faqs.map(([q, a]) => (
               <details key={q}>
@@ -237,27 +220,6 @@ export default function Home() {
           <a className="btn btn-gold" {...shop}>Shop with {site.distributorName} →</a>
         </section>
       </main>
-
-      <footer className="footer">
-        <p>
-          <strong>{site.distributorName} · {site.distributorTitle}</strong> ·{" "}
-          <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-        <p>
-          This website is operated by an independent Herbalife distributor and is not an official Herbalife website. Herbalife®
-          and Formula 1® are trademarks of Herbalife, referenced here by an independent distributor.
-        </p>
-        <p>
-          *These statements have not been evaluated by the Food and Drug Administration. These products are not intended to
-          diagnose, treat, cure, or prevent any disease.
-        </p>
-        <p>
-          Herbalife products are foods and dietary supplements, not drugs, and are not a substitute for any medication,
-          including GLP-1 medications. Always follow your healthcare provider&apos;s advice. </p>
-        <p>
-          Shopping and sign-in take place on Herbalife’s website. Pressing play connects to YouTube. Each service applies its own privacy policy.</p>
-        <p className="copy">© {new Date().getFullYear()} {site.name}</p>
-      </footer>
 
       <a className="sticky-cta" {...shop}>Shop with {site.distributorName} →</a>
     </>

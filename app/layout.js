@@ -7,7 +7,7 @@ const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 const title = "Everyday Protein Ideas | Ariel, Herbalife Independent Distributor";
-const description = "Explore seven shake mix ideas and watch a short protein video. Visit Ariel’s U.S. Herbalife shop to compare flavors and nutrition labels.";
+const description = "Browse Herbalife articles and recipes and watch a short protein video. Visit Ariel’s U.S. Herbalife shop to compare flavors and nutrition labels.";
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
