@@ -6,17 +6,14 @@ import "./globals.css";
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-const title = "Protein Support for GLP-1 Users & Smaller Appetites | Shop Herbalife with Ariel";
-const description =
-  "Eating less? Your body still needs protein every day. Shop Herbalife protein shakes and nutrition with Ariel, a Herbalife Independent Distributor in the US. Call or text +1 424-397-3047.";
+const title = "Everyday Protein Ideas | Ariel, Herbalife Independent Distributor";
+const description = "Explore seven shake mix ideas and watch a short protein video. Visit Ariel’s U.S. Herbalife shop to compare flavors and nutrition labels.";
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title,
   description,
   keywords: [
-    "GLP-1 protein",
-    "protein shake GLP-1",
     "Herbalife protein shake",
     "Formula 1 shake",
     "Herbalife Independent Distributor",

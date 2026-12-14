@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/env";
 import VideoEmbed from "./components/VideoEmbed";
-import ShakeArt from "./components/ShakeArt";
+
 
 const shop = { href: site.shopUrl, target: "_blank", rel: "noopener noreferrer" };
 
@@ -11,8 +11,8 @@ const whyProtein = [
     d: "Protein contributes to the maintenance of muscle mass.* That matters when you eat less food overall.",
   },
   {
-    t: "Small meals, big nutrition",
-    d: "When portions get smaller, every bite counts. A balanced shake packs protein, vitamins and minerals into one easy meal.",
+    t: "Compare portions",
+    d: "Check the serving size on the label. A half portion provides half the listed protein.",
   },
   {
     t: "Easy on busy days",
@@ -34,7 +34,7 @@ const products = [
   ["Formula 1 Healthy Meal Nutritional Shake Mix", "A balanced meal-replacement shake with protein, fiber, vitamins and minerals."],
   ["Protein Drink Mix", "Add extra protein to your shake or enjoy it on its own."],
   ["Personalized Protein Powder", "Stir into shakes, oats or recipes to boost protein."],
-  ["GLP-1 Nutrition Companion", "Herbalife product combos designed for people on GLP-1 and other weight-loss medications — ask Ariel which fits you."],
+  ["GLP-1 Nutrition Companion", "Review the nutrition labels for these combinations with your healthcare provider before you choose."],
 ];
 
 const faqs = [
@@ -55,8 +55,8 @@ const faqs = [
     "Needs vary by age, body size, activity and health. Your doctor or a registered dietitian can give you a personal target.",
   ],
   [
-    "Will I lose weight?",
-    "Results vary from person to person. Herbalife products support weight management when used as part of a balanced diet and regular exercise.",
+    "How can I compare two shakes?",
+    "Compare the serving sizes and protein per serving. Check whether the label lists the powder alone or the shake prepared with milk.",
   ],
 ];
 
@@ -66,7 +66,7 @@ export default function Home() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "Protein support for GLP-1 users — shop Herbalife with Ariel",
+      name: "Everyday protein ideas from Ariel, Herbalife Independent Distributor",
       url,
       inLanguage: "en-US",
     },
@@ -76,7 +76,6 @@ export default function Home() {
       name: site.distributorName,
       jobTitle: site.distributorTitle,
       telephone: site.phoneE164,
-      email: `mailto:${site.email}`,
       url,
       sameAs: [site.shopUrl],
     },
@@ -117,32 +116,28 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">For GLP-1 users &amp; anyone eating less</p>
+            <p className="eyebrow">Hi, I’m {site.distributorName} · {site.distributorTitle}</p>
             <h1>
-              <em>Protein every day</em> — even when your appetite is small.
+              Everyday protein, <em>your way.</em>
             </h1>
             <p className="lead">
-              Smaller appetite? Your body still needs protein. Protein contributes to the maintenance of muscle mass,* and easy
-              Herbalife shakes help you get it as part of a balanced diet and active lifestyle.
-            </p>
+              Prefer a berry shake or a warm bowl of oats? Explore seven breakfast ideas below, or visit my Herbalife shop to compare flavors, ingredients and protein per serving.</p>
             <p className="note">
-              <strong>Talk to your doctor</strong> before changing your diet if you take a GLP-1 or any other medication, or have a
-              medical condition.
-            </p>
+              <strong>Taking a GLP-1 medication?</strong> Ask your prescriber or registered dietitian how much protein you need and whether a shake fits your eating plan.</p>
             <div className="cta-row">
               <a className="btn btn-primary" {...shop}>Shop with {site.distributorName} →</a>
               <a className="btn btn-ghost" href="#video">Watch the protein video</a>
             </div>
-            <p className="trust">✓ Orders processed &amp; shipped by Herbalife · ✓ Personal support from {site.distributorName}</p>
+            <p className="trust">I’m an independent distributor and may earn a commission on purchases through my shop.</p>
           </div>
           <div className="hero-art">
-            <ShakeArt />
+            <img className="portrait" src="/ariel.webp" width="900" height="896" alt="Ariel, Herbalife Independent Distributor" />
           </div>
         </section>
 
         <section id="why" className="section">
           <p className="eyebrow center">Why protein matters</p>
-          <h2 className="center">Eating less shouldn&apos;t mean missing out</h2>
+          <h2 className="center">Making room for protein in smaller meals</h2>
           <div className="cards">
             {whyProtein.map((c) => (
               <article key={c.t} className="card">
@@ -167,8 +162,9 @@ export default function Home() {
         </section>
 
         <section id="ways" className="section band">
-          <p className="eyebrow center">Never boring</p>
+          <p className="eyebrow center">Breakfast ideas</p>
           <h2 className="center">7 ways to enjoy Formula 1 Shake Mix</h2>
+          <p className="center">Follow the preparation instructions on your U.S. label and use the recipes in my shop for quantities.</p>
           <ol className="ways">
             {sevenWays.map(([t, d], i) => (
               <li key={t}>
@@ -202,12 +198,12 @@ export default function Home() {
           <ol className="steps">
             <li><strong>Open {site.distributorName}&apos;s shop</strong><span>Tap any “Shop” button — it opens Herbalife&apos;s secure store.</span></li>
             <li><strong>Choose your products</strong><span>Pick shakes and protein that suit your taste and routine.</span></li>
-            <li><strong>Get personal support</strong><span>Call, text or email {site.distributorName} with any question.</span></li>
+            <li><strong>Get personal support</strong><span>Call, text or email our team about products or orders.</span></li>
           </ol>
         </section>
 
         <section id="contact" className="section meet">
-          <div className="avatar" aria-hidden="true">A</div>
+          <img className="avatar" src="/ariel.webp" alt="" width="110" height="110" />
           <div>
             <p className="eyebrow">Meet your distributor</p>
             <h2>Hi, I&apos;m {site.distributorName}.</h2>
@@ -218,7 +214,7 @@ export default function Home() {
             <div className="contact">
               <a className="btn btn-primary" href={`tel:${site.phoneE164}`}>Call {site.phoneDisplay}</a>
               <a className="btn btn-ghost" href={`sms:${site.phoneE164}`}>Text me</a>
-              <a className="btn btn-ghost" href={`mailto:${site.email}?subject=${encodeURIComponent("Herbalife protein question")}`}>Email me</a>
+              <a className="btn btn-ghost" href={`mailto:${site.email}?subject=${encodeURIComponent("Herbalife protein question")}`}>Email our team</a>
             </div>
           </div>
         </section>
@@ -257,13 +253,9 @@ export default function Home() {
         </p>
         <p>
           Herbalife products are foods and dietary supplements, not drugs, and are not a substitute for any medication,
-          including GLP-1 medications. Always follow your healthcare provider&apos;s advice. Results vary; weight management
-          requires a balanced diet and regular exercise. No testimonials or income claims are made on this page.
-        </p>
+          including GLP-1 medications. Always follow your healthcare provider&apos;s advice. </p>
         <p>
-          Privacy: this page does not collect personal data or use tracking cookies. The YouTube video loads only when you press
-          play.
-        </p>
+          Shopping and sign-in take place on Herbalife’s website. Pressing play connects to YouTube. Each service applies its own privacy policy.</p>
         <p className="copy">© {new Date().getFullYear()} {site.name}</p>
       </footer>
 
