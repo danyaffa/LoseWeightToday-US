@@ -6,21 +6,6 @@ import VideoEmbed from "./components/VideoEmbed";
 
 const shop = { href: site.shopUrl, target: "_blank", rel: "noopener noreferrer" };
 
-const whyProtein = [
-  {
-    t: "Find the protein per serving",
-    d: "Look for protein on the Nutrition Facts label. Check whether the amount includes the milk you add.",
-  },
-  {
-    t: "Compare portions",
-    d: "Check the serving size on the label. A half portion provides half the listed protein.",
-  },
-  {
-    t: "Easy on busy days",
-    d: "Ready in minutes and simple to take with you — helpful when your appetite or routine changes.",
-  },
-];
-
 const articles = {
   href: "https://weight-loss-shakes.herbalife.com/en-us/achieve-your-goals/healthy-weight",
   target: "_blank",
@@ -133,7 +118,6 @@ export default function Home() {
           <span className="brand-name">{site.name}</span>
         </a>
         <nav aria-label="Main">
-          <a href="#why">Why protein</a>
           <a href="#video">Video</a>
           <a {...articles}>Articles &amp; recipes</a>
           <a href="#faq">FAQ</a>
@@ -160,19 +144,6 @@ export default function Home() {
           </div>
           <div className="hero-art">
             <img className="portrait" src="/ariel.webp" width="900" height="896" alt="Ariel, Herbalife Independent Distributor" />
-          </div>
-        </section>
-
-        <section id="why" className="section">
-          <p className="eyebrow center">Why protein matters</p>
-          <h2 className="center">Making room for protein in smaller meals</h2>
-          <div className="cards">
-            {whyProtein.map((c) => (
-              <article key={c.t} className="card">
-                <h3>{c.t}</h3>
-                <p>{c.d}</p>
-              </article>
-            ))}
           </div>
         </section>
 
