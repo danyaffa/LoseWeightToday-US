@@ -22,3 +22,9 @@ Phone, email, shop link and video ID are all in `lib/site.js`.
 - No disease, drug-interaction or GLP-1 replacement claims. The page tells visitors to consult their doctor.
 - No testimonials, before/after photos, specific weight-loss amounts or income claims.
 - Uses no Herbalife logos or product photos. The video is Herbalife's public YouTube video, embedded with youtube-nocookie and loaded only when the visitor clicks play.
+
+## SEO & SEO agent
+- Metadata, canonical, Open Graph image, sitemap (with image), robots, web manifest and JSON-LD (WebSite, WebPage, Person, FAQPage).
+- `/api/seo-agent` runs daily via Vercel Cron (`vercel.json`). It audits the live page (status, speed, title/description length, canonical, noindex, H1, image alt, JSON-LD, robots, sitemap, shop link). After a new deploy it notifies IndexNow (Bing, Yandex, Naver, Seznam). It emails a report via Gmail when something fails or was submitted.
+- Setup: in Vercel, set `CRON_SECRET` (required) and optionally `INDEXNOW_KEY`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `SEO_REPORT_TO` (see `.env.example`).
+- Google: verify the site in Search Console and submit `/sitemap.xml` once. Google no longer accepts sitemap pings.

@@ -1,26 +1,24 @@
 import { Fraunces, Inter } from "next/font/google";
 import { site } from "@/lib/site";
-import { getSiteUrl } from "@/lib/env";
+import { getSiteUrl, getVerification } from "@/lib/env";
+import { seo } from "@/lib/seo";
 import "./globals.css";
 
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-const title = "Everyday Protein Ideas | Ariel, Herbalife Independent Distributor";
-const description = "Browse Herbalife articles and recipes and watch a short protein video. Visit Ariel’s U.S. Herbalife shop to compare flavors and nutrition labels.";
+const { title, description } = seo;
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title,
   description,
-  keywords: [
-    "Herbalife protein shake",
-    "Formula 1 shake",
-    "Herbalife Independent Distributor",
-    "protein when eating less",
-    "Herbalife USA",
-    "healthy weight management",
-  ],
+  keywords: seo.keywords,
+  applicationName: site.name,
+  authors: [{ name: site.distributorName }],
+  creator: site.distributorName,
+  category: "health & nutrition",
+  verification: getVerification(),
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -31,7 +29,7 @@ export const metadata = {
     locale: "en_US",
   },
   twitter: { card: "summary_large_image", title, description },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: true, email: true },
 };
 

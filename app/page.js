@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { getSiteUrl } from "@/lib/env";
+import { seo } from "@/lib/seo";
 import VideoEmbed from "./components/VideoEmbed";
 
 
@@ -74,19 +75,38 @@ export default function Home() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: "Everyday protein ideas from Ariel, Herbalife Independent Distributor",
+      "@type": "WebSite",
+      "@id": `${url}/#website`,
+      name: site.name,
       url,
       inLanguage: "en-US",
+      publisher: { "@id": `${url}/#ariel` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${url}/#webpage`,
+      name: "Everyday protein ideas from Ariel, Herbalife Independent Distributor",
+      description: seo.description,
+      url,
+      inLanguage: "en-US",
+      isPartOf: { "@id": `${url}/#website` },
+      about: { "@id": `${url}/#ariel` },
+      primaryImageOfPage: `${url}/ariel.webp`,
+      dateModified: new Date().toISOString(),
     },
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": `${url}/#ariel`,
       name: site.distributorName,
       jobTitle: site.distributorTitle,
       telephone: site.phoneE164,
+      image: `${url}/ariel.webp`,
       url,
       sameAs: [site.shopUrl],
+      knowsAbout: ["Protein nutrition", "Meal replacement shakes", "Healthy recipes"],
+      contactPoint: { "@type": "ContactPoint", telephone: site.phoneE164, contactType: "customer support", areaServed: "US", availableLanguage: "English" },
     },
     {
       "@context": "https://schema.org",
